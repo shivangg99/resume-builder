@@ -1,36 +1,44 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Resume Tailor
 
-## Getting Started
+AI-powered LaTeX resume builder that tailors your resume for specific job descriptions. Built for Overleaf-compatible output.
 
-First, run the development server:
+## What it does
+
+- **JD Analysis** — Paste a job description to get a match score, identify strong matches, missing keywords, and actionable suggestions
+- **AI Resume Tailoring** — One-click AI-powered rewrite that optimizes your resume for a specific JD while keeping content truthful
+- **Quick Tweaks** — Prompt-based editing: type natural language instructions to modify your resume (e.g., "emphasize payments experience", "make it fit on 1 page")
+- **Version History** — Every AI modification is versioned so you can restore any previous version
+- **Overleaf Ready** — Output is valid LaTeX that you can paste directly into Overleaf
+- **Undo/Redo** — Full edit history with keyboard-style undo/redo
+
+## Getting started
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Enter your OpenAI API key in the header bar (stored in browser localStorage only — never sent to any server except OpenAI directly).
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## How to use
 
-## Learn More
+1. **Edit your base resume** in the left-side LaTeX editor. A template is pre-loaded.
+2. **Paste a job description** in the "Tailor for JD" tab and click:
+   - **Analyze Match** to see how well your current resume matches
+   - **Tailor Resume** to have AI rewrite it for that JD
+3. **Quick Tweak** tab for prompt-based edits — type instructions in plain English
+4. **Copy to Overleaf** or **Download .tex** when ready
 
-To learn more about Next.js, take a look at the following resources:
+## Tech stack
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- Next.js 16 (App Router)
+- TypeScript
+- Tailwind CSS
+- OpenAI API (GPT-4o for tailoring, GPT-4o-mini for analysis)
+- Lucide icons
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Customizing the base template
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Edit `src/lib/resume-template.ts` to change the default LaTeX template. Replace the placeholder content with your actual resume details.
